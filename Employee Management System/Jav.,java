@@ -1,0 +1,919 @@
+
+import java.util.*;
+
+public class Main {
+
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        while (true) {
+            System.out.println("\n===== JAVA PRACTICE SET 2 =====");
+            System.out.println("1. Basic Input, Output & Operators");
+            System.out.println("2. Conditional Statements");
+            System.out.println("3. Switch Statements");
+            System.out.println("4. Looping Statements");
+            System.out.println("5. Number-Based Programs");
+            System.out.println("6. Pattern Programs");
+            System.out.println("7. Array Programs");
+            System.out.println("0. Exit");
+
+            System.out.print("Select Section: ");
+            int section = sc.nextInt();
+
+            if (section == 0) {
+                System.out.println("Thank You!");
+                break;
+            }
+
+            switch (section) {
+                case 1: basicMenu(); break;
+                case 2: conditionalMenu(); break;
+                case 3: switchMenu(); break;
+                case 4: loopMenu(); break;
+                case 5: numberMenu(); break;
+                case 6: patternMenu(); break;
+                case 7: arrayMenu(); break;
+                default: System.out.println("Invalid Section");
+            }
+        }
+    }
+
+    static int choice() {
+        System.out.print("Enter Question Number: ");
+        return sc.nextInt();
+    }
+
+    // SECTION 1 - BASIC INPUT, OUTPUT & OPERATORS
+
+    static void basicMenu() {
+        System.out.println("\n1. Discount");
+        System.out.println("2. Days Conversion");
+        System.out.println("3. Perimeter of Square");
+        System.out.println("4. Volume of Cube");
+        System.out.println("5. Gross Salary");
+        System.out.println("6. Percentage of Five Subjects");
+        System.out.println("7. Minutes Conversion");
+        System.out.println("8. Total Product Price");
+        System.out.println("9. Remainder");
+        System.out.println("10. GST Calculation");
+
+        switch (choice()) {
+            case 1: {
+                System.out.print("Enter bill amount: ");
+                double bill = sc.nextDouble();
+                System.out.print("Enter discount percentage: ");
+                double discount = sc.nextDouble();
+                System.out.println("Final Bill: " + (bill - bill * discount / 100));
+                break;
+            }
+            case 2: {
+                System.out.print("Enter days: ");
+                int days = sc.nextInt();
+                System.out.println("Years: " + days / 365);
+                days %= 365;
+                System.out.println("Weeks: " + days / 7);
+                System.out.println("Remaining Days: " + days % 7);
+                break;
+            }
+            case 3: {
+                System.out.print("Enter side: ");
+                double side = sc.nextDouble();
+                System.out.println("Perimeter: " + (4 * side));
+                break;
+            }
+            case 4: {
+                System.out.print("Enter side: ");
+                double side = sc.nextDouble();
+                System.out.println("Volume: " + (side * side * side));
+                break;
+            }
+            case 5: {
+                System.out.print("Enter basic salary: ");
+                double basic = sc.nextDouble();
+                System.out.print("Enter HRA: ");
+                double hra = sc.nextDouble();
+                System.out.print("Enter DA: ");
+                double da = sc.nextDouble();
+                System.out.println("Gross Salary: " + (basic + hra + da));
+                break;
+            }
+            case 6: {
+                int total = 0;
+                for (int i = 1; i <= 5; i++) {
+                    System.out.print("Enter subject " + i + " marks: ");
+                    total += sc.nextInt();
+                }
+                System.out.println("Percentage: " + total / 5.0 + "%");
+                break;
+            }
+            case 7: {
+                System.out.print("Enter minutes: ");
+                int min = sc.nextInt();
+                System.out.println("Hours: " + min / 60);
+                System.out.println("Remaining Minutes: " + min % 60);
+                break;
+            }
+            case 8: {
+                System.out.print("Enter quantity: ");
+                int quantity = sc.nextInt();
+                System.out.print("Enter unit price: ");
+                double price = sc.nextDouble();
+                System.out.println("Total Price: " + (quantity * price));
+                break;
+            }
+            case 9: {
+                System.out.print("Enter two numbers: ");
+                int a = sc.nextInt();
+                int b = sc.nextInt();
+                if (b != 0)
+                    System.out.println("Remainder: " + (a % b));
+                else
+                    System.out.println("Division by zero is not possible");
+                break;
+            }
+            case 10: {
+                System.out.print("Enter product price: ");
+                double price = sc.nextDouble();
+                System.out.print("Enter GST percentage: ");
+                double gst = sc.nextDouble();
+                System.out.println("Final Amount: " + (price + price * gst / 100));
+                break;
+            }
+            default: System.out.println("Invalid Choice");
+        }
+    }
+
+    // SECTION 2 - CONDITIONAL STATEMENTS
+
+    static void conditionalMenu() {
+        System.out.println("\n1. Driving License Eligibility");
+        System.out.println("2. Character Classification");
+        System.out.println("3. Middle of Three Numbers");
+        System.out.println("4. Valid Triangle");
+        System.out.println("5. Triangle Type");
+        System.out.println("6. Electricity Bill");
+        System.out.println("7. Exam Eligibility");
+        System.out.println("8. Number of Digits");
+        System.out.println("9. Employee Bonus");
+        System.out.println("10. Days in Month");
+
+        switch (choice()) {
+            case 1: {
+                System.out.print("Enter age: ");
+                int age = sc.nextInt();
+                System.out.println(age >= 18 ? "Eligible" : "Not Eligible");
+                break;
+            }
+            case 2: {
+                System.out.print("Enter character: ");
+                char ch = sc.next().charAt(0);
+                if (ch >= 'A' && ch <= 'Z')
+                    System.out.println("Uppercase Letter");
+                else if (ch >= 'a' && ch <= 'z')
+                    System.out.println("Lowercase Letter");
+                else if (ch >= '0' && ch <= '9')
+                    System.out.println("Digit");
+                else
+                    System.out.println("Special Character");
+                break;
+            }
+            case 3: {
+                System.out.print("Enter three different numbers: ");
+                int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();
+                if ((a > b && a < c) || (a < b && a > c))
+                    System.out.println("Middle: " + a);
+                else if ((b > a && b < c) || (b < a && b > c))
+                    System.out.println("Middle: " + b);
+                else
+                    System.out.println("Middle: " + c);
+                break;
+            }
+            case 4: {
+                System.out.print("Enter three sides: ");
+                int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();
+                if (a > 0 && b > 0 && c > 0 &&
+                    a + b > c && a + c > b && b + c > a)
+                    System.out.println("Valid Triangle");
+                else
+                    System.out.println("Invalid Triangle");
+                break;
+            }
+            case 5: {
+                System.out.print("Enter three sides: ");
+                int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();
+                if (a <= 0 || b <= 0 || c <= 0 ||
+                    a + b <= c || a + c <= b || b + c <= a)
+                    System.out.println("Invalid Triangle");
+                else if (a == b && b == c)
+                    System.out.println("Equilateral Triangle");
+                else if (a == b || b == c || a == c)
+                    System.out.println("Isosceles Triangle");
+                else
+                    System.out.println("Scalene Triangle");
+                break;
+            }
+            case 6: {
+                System.out.print("Enter units consumed: ");
+                int units = sc.nextInt();
+                double bill;
+                if (units < 0) {
+                    System.out.println("Invalid Units");
+                    break;
+                } else if (units <= 100)
+                    bill = units * 2;
+                else if (units <= 200)
+                    bill = 100 * 2 + (units - 100) * 3;
+                else
+                    bill = 100 * 2 + 100 * 3 + (units - 200) * 5;
+                System.out.println("Electricity Bill: Rs. " + bill);
+                break;
+            }
+            case 7: {
+                System.out.print("Enter attendance percentage: ");
+                double attendance = sc.nextDouble();
+                System.out.println(attendance >= 75 ? "Eligible for Exam" : "Not Eligible");
+                break;
+            }
+            case 8: {
+                System.out.print("Enter number: ");
+                int n = sc.nextInt();
+                long value = Math.abs((long) n);
+                if (value < 10)
+                    System.out.println("One Digit Number");
+                else if (value < 100)
+                    System.out.println("Two Digit Number");
+                else if (value < 1000)
+                    System.out.println("Three Digit Number");
+                else
+                    System.out.println("More Than Three Digits");
+                break;
+            }
+            case 9: {
+                System.out.print("Enter years of experience: ");
+                int years = sc.nextInt();
+                System.out.print("Enter salary: ");
+                double salary = sc.nextDouble();
+                double bonus;
+                if (years < 0) {
+                    System.out.println("Invalid Experience");
+                    break;
+                } else if (years < 2)
+                    bonus = salary * 0.05;
+                else if (years < 5)
+                    bonus = salary * 0.10;
+                else
+                    bonus = salary * 0.15;
+                System.out.println("Bonus: " + bonus);
+                System.out.println("Total Salary: " + (salary + bonus));
+                break;
+            }
+            case 10: {
+                System.out.print("Enter month number: ");
+                int month = sc.nextInt();
+                if (month == 2)
+                    System.out.println("28 or 29 Days");
+                else if (month == 4 || month == 6 || month == 9 || month == 11)
+                    System.out.println("30 Days");
+                else if (month >= 1 && month <= 12)
+                    System.out.println("31 Days");
+                else
+                    System.out.println("Invalid Month");
+                break;
+            }
+            default: System.out.println("Invalid Choice");
+        }
+    }
+
+    // SECTION 3 - SWITCH STATEMENTS
+
+    static void switchMenu() {
+        System.out.println("\n1. Days in Month");
+        System.out.println("2. Area Calculator");
+        System.out.println("3. Kilometer Converter");
+        System.out.println("4. Temperature Converter");
+        System.out.println("5. Restaurant Bill");
+
+        switch (choice()) {
+            case 1: {
+                System.out.print("Enter month number: ");
+                int month = sc.nextInt();
+                switch (month) {
+                    case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+                        System.out.println("31 Days"); break;
+                    case 4: case 6: case 9: case 11:
+                        System.out.println("30 Days"); break;
+                    case 2:
+                        System.out.println("28 Days"); break;
+                    default:
+                        System.out.println("Invalid Month");
+                }
+                break;
+            }
+            case 2: {
+                System.out.println("1. Circle");
+                System.out.println("2. Rectangle");
+                System.out.println("3. Triangle");
+                System.out.print("Enter choice: ");
+                int ch = sc.nextInt();
+
+                switch (ch) {
+                    case 1:
+                        System.out.print("Enter radius: ");
+                        double r = sc.nextDouble();
+                        System.out.println("Area: " + (3.14159 * r * r));
+                        break;
+                    case 2:
+                        System.out.print("Enter length and breadth: ");
+                        double l = sc.nextDouble(), b = sc.nextDouble();
+                        System.out.println("Area: " + (l * b));
+                        break;
+                    case 3:
+                        System.out.print("Enter base and height: ");
+                        double base = sc.nextDouble(), h = sc.nextDouble();
+                        System.out.println("Area: " + (0.5 * base * h));
+                        break;
+                    default:
+                        System.out.println("Invalid Choice");
+                }
+                break;
+            }
+            case 3: {
+                System.out.print("Enter kilometers: ");
+                double km = sc.nextDouble();
+                System.out.println("1. Meters");
+                System.out.println("2. Centimeters");
+                System.out.println("3. Miles");
+                System.out.print("Enter choice: ");
+                int ch = sc.nextInt();
+
+                switch (ch) {
+                    case 1: System.out.println("Meters: " + (km * 1000)); break;
+                    case 2: System.out.println("Centimeters: " + (km * 100000)); break;
+                    case 3: System.out.println("Miles: " + (km * 0.621371)); break;
+                    default: System.out.println("Invalid Choice");
+                }
+                break;
+            }
+            case 4: {
+                System.out.println("1. Celsius to Fahrenheit");
+                System.out.println("2. Fahrenheit to Celsius");
+                System.out.print("Enter choice: ");
+                int ch = sc.nextInt();
+                System.out.print("Enter temperature: ");
+                double temp = sc.nextDouble();
+
+                switch (ch) {
+                    case 1:
+                        System.out.println("Fahrenheit: " + (temp * 9 / 5 + 32));
+                        break;
+                    case 2:
+                        System.out.println("Celsius: " + ((temp - 32) * 5 / 9));
+                        break;
+                    default:
+                        System.out.println("Invalid Choice");
+                }
+                break;
+            }
+            case 5: {
+                System.out.println("1. Idly - Rs. 30");
+                System.out.println("2. Dosa - Rs. 50");
+                System.out.println("3. Meals - Rs. 100");
+                System.out.println("4. Poori - Rs. 40");
+                System.out.print("Select food item: ");
+                int ch = sc.nextInt();
+                System.out.print("Enter quantity: ");
+                int quantity = sc.nextInt();
+
+                int price;
+                switch (ch) {
+                    case 1: price = 30; break;
+                    case 2: price = 50; break;
+                    case 3: price = 100; break;
+                    case 4: price = 40; break;
+                    default:
+                        System.out.println("Invalid Choice");
+                        return;
+                }
+                System.out.println("Total Bill: Rs. " + (price * quantity));
+                break;
+            }
+            default: System.out.println("Invalid Choice");
+        }
+    }
+
+    // SECTION 4 - LOOPING STATEMENTS
+
+    static void loopMenu() {
+        System.out.println("\n1. Numbers Divisible by 3");
+        System.out.println("2. Product of Digits");
+        System.out.println("3. First and Last Digit");
+        System.out.println("4. Count Even and Odd Digits");
+        System.out.println("5. Squares from 1 to N");
+        System.out.println("6. Cubes from 1 to N");
+        System.out.println("7. Sum of Odd Numbers");
+        System.out.println("8. Power Without Math.pow()");
+        System.out.println("9. Sum Until Zero");
+        System.out.println("10. Multiples in Reverse Order");
+
+        switch (choice()) {
+            case 1: {
+                System.out.print("Enter N: ");
+                int n = sc.nextInt();
+                for (int i = 1; i <= n; i++)
+                    if (i % 3 == 0)
+                        System.out.println(i);
+                break;
+            }
+            case 2: {
+                System.out.print("Enter number: ");
+                long n = Math.abs((long) sc.nextInt());
+                long product = 1;
+                if (n == 0) product = 0;
+                while (n > 0) {
+                    product *= n % 10;
+                    n /= 10;
+                }
+                System.out.println("Product: " + product);
+                break;
+            }
+            case 3: {
+                System.out.print("Enter number: ");
+                long n = Math.abs((long) sc.nextInt());
+                long last = n % 10;
+                long first = n;
+                while (first >= 10)
+                    first /= 10;
+                System.out.println("First Digit: " + first);
+                System.out.println("Last Digit: " + last);
+                break;
+            }
+            case 4: {
+                System.out.print("Enter number: ");
+                long n = Math.abs((long) sc.nextInt());
+                int even = 0, odd = 0;
+                if (n == 0) even = 1;
+                while (n > 0) {
+                    int digit = (int) (n % 10);
+                    if (digit % 2 == 0) even++;
+                    else odd++;
+                    n /= 10;
+                }
+                System.out.println("Even Digits: " + even);
+                System.out.println("Odd Digits: " + odd);
+                break;
+            }
+            case 5: {
+                System.out.print("Enter N: ");
+                int n = sc.nextInt();
+                for (int i = 1; i <= n; i++)
+                    System.out.println(i + " square = " + (i * i));
+                break;
+            }
+            case 6: {
+                System.out.print("Enter N: ");
+                int n = sc.nextInt();
+                for (int i = 1; i <= n; i++)
+                    System.out.println(i + " cube = " + (i * i * i));
+                break;
+            }
+            case 7: {
+                System.out.print("Enter N: ");
+                int n = sc.nextInt(), sum = 0;
+                for (int i = 1; i <= n; i += 2)
+                    sum += i;
+                System.out.println("Sum of Odd Numbers: " + sum);
+                break;
+            }
+            case 8: {
+                System.out.print("Enter base and exponent: ");
+                int base = sc.nextInt(), exponent = sc.nextInt();
+                if (exponent < 0) {
+                    System.out.println("Enter a non-negative exponent");
+                    break;
+                }
+                long result = 1;
+                for (int i = 1; i <= exponent; i++)
+                    result *= base;
+                System.out.println("Power: " + result);
+                break;
+            }
+            case 9: {
+                int n, sum = 0;
+                do {
+                    System.out.print("Enter number (0 to stop): ");
+                    n = sc.nextInt();
+                    sum += n;
+                } while (n != 0);
+                System.out.println("Total Sum: " + sum);
+                break;
+            }
+            case 10: {
+                System.out.print("Enter number: ");
+                int n = sc.nextInt();
+                System.out.print("Enter N: ");
+                int count = sc.nextInt();
+                for (int i = count; i >= 1; i--)
+                    System.out.println(n * i);
+                break;
+            }
+            default: System.out.println("Invalid Choice");
+        }
+    }
+
+    // SECTION 5 - NUMBER-BASED PROGRAMS
+
+    static int digitSum(long n) {
+        int sum = 0;
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+        return sum;
+    }
+
+    static void numberMenu() {
+        System.out.println("\n1. Neon Number");
+        System.out.println("2. Automorphic Number");
+        System.out.println("3. Harshad Number");
+        System.out.println("4. Spy Number");
+        System.out.println("5. Duck Number");
+        System.out.println("6. Difference Between Largest and Smallest Digit");
+        System.out.println("7. Armstrong Numbers Between 1 and 1000");
+        System.out.println("8. Sum of Proper Factors");
+        System.out.println("9. Amicable Numbers");
+        System.out.println("10. Nth Prime Number");
+
+        switch (choice()) {
+            case 1: {
+                System.out.print("Enter number: ");
+                int n = sc.nextInt();
+                long square = (long) n * n;
+                System.out.println(n >= 0 && digitSum(square) == n
+                        ? "Neon Number" : "Not a Neon Number");
+                break;
+            }
+            case 2: {
+                System.out.print("Enter number: ");
+                int n = sc.nextInt();
+                long square = (long) n * n;
+                int temp = n;
+                long divisor = 1;
+                while (temp > 0) {
+                    divisor *= 10;
+                    temp /= 10;
+                }
+                System.out.println(n >= 0 && square % divisor == n
+                        ? "Automorphic Number" : "Not an Automorphic Number");
+                break;
+            }
+            case 3: {
+                System.out.print("Enter number: ");
+                int n = sc.nextInt();
+                if (n > 0 && n % digitSum(n) == 0)
+                    System.out.println("Harshad Number");
+                else
+                    System.out.println("Not a Harshad Number");
+                break;
+            }
+            case 4: {
+                System.out.print("Enter number: ");
+                long n = sc.nextLong();
+                long temp = n;
+                long product = 1;
+                int sum = 0;
+                if (temp == 0) product = 0;
+                while (temp > 0) {
+                    int d = (int) (temp % 10);
+                    sum += d;
+                    product *= d;
+                    temp /= 10;
+                }
+                System.out.println(n >= 0 && sum == product
+                        ? "Spy Number" : "Not a Spy Number");
+                break;
+            }
+            case 5: {
+                System.out.print("Enter number: ");
+                String n = sc.next();
+                if (n.matches("[0-9]+") && n.charAt(0) != '0' && n.contains("0"))
+                    System.out.println("Duck Number");
+                else
+                    System.out.println("Not a Duck Number");
+                break;
+            }
+            case 6: {
+                System.out.print("Enter number: ");
+                long n = Math.abs(sc.nextLong());
+                int max = 0, min = 9;
+                if (n == 0) min = max = 0;
+                while (n > 0) {
+                    int d = (int) (n % 10);
+                    if (d > max) max = d;
+                    if (d < min) min = d;
+                    n /= 10;
+                }
+                System.out.println("Difference: " + (max - min));
+                break;
+            }
+            case 7: {
+                for (int n = 1; n <= 1000; n++) {
+                    int digits = String.valueOf(n).length();
+                    int temp = n, sum = 0;
+                    while (temp > 0) {
+                        int d = temp % 10;
+                        int power = 1;
+                        for (int i = 1; i <= digits; i++)
+                            power *= d;
+                        sum += power;
+                        temp /= 10;
+                    }
+                    if (sum == n)
+                        System.out.println(n);
+                }
+                break;
+            }
+            case 8: {
+                System.out.print("Enter number: ");
+                int n = sc.nextInt();
+                int sum = 0;
+                for (int i = 1; i < n; i++)
+                    if (n > 0 && n % i == 0)
+                        sum += i;
+                System.out.println("Sum of Proper Factors: " + sum);
+                break;
+            }
+            case 9: {
+                System.out.print("Enter two numbers: ");
+                int a = sc.nextInt(), b = sc.nextInt();
+                int sumA = 0, sumB = 0;
+                for (int i = 1; i < a; i++)
+                    if (a > 0 && a % i == 0) sumA += i;
+                for (int i = 1; i < b; i++)
+                    if (b > 0 && b % i == 0) sumB += i;
+
+                if (a > 0 && b > 0 && a != b && sumA == b && sumB == a)
+                    System.out.println("Amicable Numbers");
+                else
+                    System.out.println("Not Amicable Numbers");
+                break;
+            }
+            case 10: {
+                System.out.print("Enter N: ");
+                int n = sc.nextInt();
+                if (n <= 0) {
+                    System.out.println("Enter a positive N");
+                    break;
+                }
+                int count = 0, num = 1;
+                while (count < n) {
+                    num++;
+                    boolean prime = true;
+                    for (int i = 2; i <= num / i; i++) {
+                        if (num % i == 0) {
+                            prime = false;
+                            break;
+                        }
+                    }
+                    if (prime) count++;
+                }
+                System.out.println("Nth Prime Number: " + num);
+                break;
+            }
+            default: System.out.println("Invalid Choice");
+        }
+    }
+
+    // SECTION 6 - PATTERN PROGRAMS
+
+    static void patternMenu() {
+        System.out.println("\n1. Binary Number Pattern");
+        System.out.println("2. Alphabet Pattern");
+        System.out.println("3. Reverse Number Pattern");
+        System.out.println("4. Pyramid Number Pattern");
+        System.out.println("5. Hollow Square Star Pattern");
+
+        switch (choice()) {
+            case 1:
+                for (int i = 1; i <= 5; i++) {
+                    for (int j = 1; j <= i; j++)
+                        System.out.print((i + j) % 2 == 0 ? "1" : "0");
+                    System.out.println();
+                }
+                break;
+
+            case 2:
+                for (int i = 1; i <= 5; i++) {
+                    for (int j = 0; j < i; j++)
+                        System.out.print((char) ('A' + j));
+                    System.out.println();
+                }
+                break;
+
+            case 3:
+                for (int i = 5; i >= 1; i--) {
+                    for (int j = i; j >= 1; j--)
+                        System.out.print(j);
+                    System.out.println();
+                }
+                break;
+
+            case 4:
+                for (int i = 1; i <= 5; i++) {
+                    for (int j = 1; j <= 5 - i; j++)
+                        System.out.print(" ");
+                    for (int j = 1; j <= i; j++)
+                        System.out.print(j);
+                    for (int j = i - 1; j >= 1; j--)
+                        System.out.print(j);
+                    System.out.println();
+                }
+                break;
+
+            case 5:
+                for (int i = 1; i <= 5; i++) {
+                    for (int j = 1; j <= 5; j++) {
+                        if (i == 1 || i == 5 || j == 1 || j == 5)
+                            System.out.print("*");
+                        else
+                            System.out.print(" ");
+                    }
+                    System.out.println();
+                }
+                break;
+
+            default:
+                System.out.println("Invalid Choice");
+        }
+    }
+
+    // SECTION 7 - ARRAY PROGRAMS
+
+    static int[] readArray() {
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        if (n < 0) {
+            System.out.println("Invalid Array Size");
+            return new int[0];
+        }
+
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter element " + i + ": ");
+            arr[i] = sc.nextInt();
+        }
+
+        return arr;
+    }
+
+    static void arrayMenu() {
+        System.out.println("\n1. Sum of Even Index Elements");
+        System.out.println("2. Average of Positive Numbers");
+        System.out.println("3. Count Zero Elements");
+        System.out.println("4. Copy Array");
+        System.out.println("5. Merge Two Arrays");
+        System.out.println("6. Frequency of Element");
+        System.out.println("7. Duplicate Elements");
+        System.out.println("8. Rotate Array Left");
+        System.out.println("9. Common Elements");
+        System.out.println("10. Separate Positive and Negative Elements");
+
+        switch (choice()) {
+            case 1: {
+                int[] a = readArray();
+                int sum = 0;
+                for (int i = 0; i < a.length; i += 2)
+                    sum += a[i];
+                System.out.println("Sum: " + sum);
+                break;
+            }
+            case 2: {
+                int[] a = readArray();
+                int sum = 0, count = 0;
+                for (int x : a) {
+                    if (x > 0) {
+                        sum += x;
+                        count++;
+                    }
+                }
+                if (count > 0)
+                    System.out.println("Average: " + (double) sum / count);
+                else
+                    System.out.println("No Positive Numbers");
+                break;
+            }
+            case 3: {
+                int[] a = readArray();
+                int count = 0;
+                for (int x : a)
+                    if (x == 0) count++;
+                System.out.println("Zero Count: " + count);
+                break;
+            }
+            case 4: {
+                int[] a = readArray();
+                int[] b = new int[a.length];
+                for (int i = 0; i < a.length; i++)
+                    b[i] = a[i];
+                System.out.println("Copied Array: " + Arrays.toString(b));
+                break;
+            }
+            case 5: {
+                System.out.println("First Array:");
+                int[] a = readArray();
+                System.out.println("Second Array:");
+                int[] b = readArray();
+                int[] c = new int[a.length + b.length];
+                for (int i = 0; i < a.length; i++)
+                    c[i] = a[i];
+                for (int i = 0; i < b.length; i++)
+                    c[a.length + i] = b[i];
+                System.out.println("Merged Array: " + Arrays.toString(c));
+                break;
+            }
+            case 6: {
+                int[] a = readArray();
+                System.out.print("Enter element to find: ");
+                int target = sc.nextInt();
+                int count = 0;
+                for (int x : a)
+                    if (x == target) count++;
+                System.out.println("Frequency: " + count);
+                break;
+            }
+            case 7: {
+                int[] a = readArray();
+                System.out.print("Duplicate Elements: ");
+                boolean found = false;
+                for (int i = 0; i < a.length; i++) {
+                    boolean alreadyPrinted = false;
+                    for (int k = 0; k < i; k++)
+                        if (a[k] == a[i]) alreadyPrinted = true;
+
+                    if (alreadyPrinted) continue;
+
+                    for (int j = i + 1; j < a.length; j++) {
+                        if (a[i] == a[j]) {
+                            System.out.print(a[i] + " ");
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                if (!found) System.out.print("None");
+                System.out.println();
+                break;
+            }
+            case 8: {
+                int[] a = readArray();
+                if (a.length > 0) {
+                    int first = a[0];
+                    for (int i = 0; i < a.length - 1; i++)
+                        a[i] = a[i + 1];
+                    a[a.length - 1] = first;
+                }
+                System.out.println("Rotated Array: " + Arrays.toString(a));
+                break;
+            }
+            case 9: {
+                System.out.println("First Array:");
+                int[] a = readArray();
+                System.out.println("Second Array:");
+                int[] b = readArray();
+                Set<Integer> common = new LinkedHashSet<>();
+                for (int x : a)
+                    for (int y : b)
+                        if (x == y) common.add(x);
+                System.out.println("Common Elements: " + common);
+                break;
+            }
+            case 10: {
+                int[] a = readArray();
+                int positiveCount = 0, negativeCount = 0;
+
+                for (int x : a) {
+                    if (x > 0) positiveCount++;
+                    else if (x < 0) negativeCount++;
+                }
+
+                int[] positive = new int[positiveCount];
+                int[] negative = new int[negativeCount];
+
+                int p = 0, n = 0;
+
+                for (int x : a) {
+                    if (x > 0) positive[p++] = x;
+                    else if (x < 0) negative[n++] = x;
+                }
+
+                System.out.println("Positive Elements: " + Arrays.toString(positive));
+                System.out.println("Negative Elements: " + Arrays.toString(negative));
+                break;
+            }
+            default:
+                System.out.println("Invalid Choice");
+        }
+    }
+}
