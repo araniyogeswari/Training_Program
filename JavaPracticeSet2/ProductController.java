@@ -1,5 +1,15 @@
-package JavaPracticeSet2;
 
+package com.example.welcomeapi;
+
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@RestController
 public class ProductController {
-    
+
+    @GetMapping("/product/search")
+    public String searchProduct(@RequestParam String name) {
+        return "Product Name: " + name;
+    }
 }
